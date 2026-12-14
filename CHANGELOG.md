@@ -9,6 +9,7 @@ All notable changes to Redpool are recorded here. The format follows [Keep a Cha
 - An unreachable BMC now answers `502 Bad Gateway`, or `504 Gateway Timeout` when it does not respond in time, instead of `500` or `404`. The error log names the underlying exception.
 
 ### Fixed
+- A service-root GET with a query string (for example `?$select=Vendor`) now stays on the unauthenticated passthrough path instead of triggering Systems metadata discovery.
 - Cacheable GET requests now return the upstream `ETag` on both cache misses and hits, so clients can use it in `If-Match` writes.
 - `get_normalizer_for_path` no longer caches `RESOURCE` in `objecttype_cache` when a BMC probe returns an HTTP error (`4xx`/`5xx`) or non-JSON body. Previously, a transient failure or `401` poisoned the path classification across all callers for `cache.objecttype_ttl` (24 hours).
 - Aligned the shipped `redpool.yaml` cache TTL, metrics port, and log level with the built-in defaults (60 seconds, 9101, and INFO). Added a regression test to ensure explicitly configured YAML values stay in sync with `_DEFAULTS`.
