@@ -110,7 +110,7 @@ def test_changed_response_does_not_use_the_original_parse():
 
 
 def test_expired_snapshot_is_refetched_without_extending_ttl():
-    with patch("redpool.cache.time.time", return_value=0) as clock:
+    with patch("redpool.cache.time.monotonic", return_value=0) as clock:
         base, client = _client()
         assert client.get(PATH).dict["Members"][0]["Id"] == "1"
         base.get.return_value.dict["Members"][0]["Id"] = "2"
